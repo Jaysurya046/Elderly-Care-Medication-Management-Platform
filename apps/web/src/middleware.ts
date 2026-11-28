@@ -27,7 +27,16 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  // Generate cryptographic nonce for strict CSP
+  const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-nonce', nonce);
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 }
 
 export const config = {

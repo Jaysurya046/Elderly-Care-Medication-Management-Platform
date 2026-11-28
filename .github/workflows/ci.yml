@@ -68,7 +68,10 @@ jobs:
       - name: Verify Migration Drift
         run: |
           pnpm --filter @elder-care/db exec prisma migrate status
-          pnpm --filter @elder-care/db exec prisma migrate diff --from-schema-datamodel prisma/schema.prisma --to-schema-datasource prisma/schema.prisma --script
+          pnpm --filter @elder-care/db exec prisma migrate diff --from-schema-datamodel prisma/schema.prisma --to-schema-datasource prisma/schema.prisma --exit-code
+
+      - name: Security & Dependency Vulnerability Audit
+        run: pnpm audit --audit-level=high
 
       - name: TypeScript Type-Check
         run: pnpm type-check
@@ -84,3 +87,14 @@ jobs:
 
       - name: Build Worker Service
         run: pnpm --filter @elder-care/worker build
+
+      - name: Seed Database
+        run: pnpm db:seed
+
+      - name: Install Playwright Browsers
+        run: pnpm --filter @elder-care/web exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E Tests
+        run: pnpm test:e2e
+        env:
+          PLAYWRIGHT_TEST_BASE_URL: http://localhost:3000

@@ -1,10 +1,10 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import { Resend } from 'resend';
 import { render } from '@elder-care/email';
 import React from 'react';
 
 let resendClient: Resend | null = null;
-let smtpTransporter: nodemailer.Transporter | null = null;
+let smtpTransporter: Transporter | null = null;
 
 function getEmailClient() {
   const provider = process.env.EMAIL_PROVIDER || 'mailpit';

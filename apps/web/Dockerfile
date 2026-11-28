@@ -17,7 +17,7 @@ RUN pnpm db:generate
 RUN pnpm --filter @elder-care/core build
 RUN pnpm --filter @elder-care/web build
 
-FROM node:22-alpine AS runner
+FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000

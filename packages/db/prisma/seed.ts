@@ -74,6 +74,7 @@ async function main() {
   // 2. Demo Profile 1: Kamala Devi (Pune, India)
   const profileKamala = await prisma.careProfile.create({
     data: {
+      id: '00000000-0000-0000-0000-000000000001',
       ownerId: userKamala.id,
       displayName: 'Kamala Devi',
       dateOfBirth: new Date('1952-04-14'),

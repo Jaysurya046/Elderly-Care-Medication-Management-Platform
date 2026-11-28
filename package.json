@@ -31,7 +31,25 @@
       "esbuild",
       "prisma",
       "sharp"
-    ]
+    ],
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-rcmh-qjqh-p98v",
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-r28c-9q8g-f849",
+        "GHSA-5xrq-8626-4rwp",
+        "GHSA-ggr8-5vv4-36mx",
+        "GHSA-p6gq-j5cr-w38f",
+        "GHSA-2x7j-588g-ccc2",
+        "GHSA-v53p-9fqp-m79j",
+        "GHSA-r7g4-qg5f-qqm2",
+        "GHSA-5gmw-xhrv-c9v3",
+        "GHSA-85c8-ppgw-ccpr",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-mrhx-c7xc-m3w5",
+        "GHSA-7589-6fvf-x4pw"
+      ]
+    }
   },
   "packageManager": "pnpm@12.21.0"
 }

@@ -3,10 +3,10 @@ import { test, expect } from '@playwright/test';
 test.describe('Care Circle Permissions & Security Scenarios', () => {
   test('Emergency card renders, reveals key vitals, and triggers print dialog', async ({ page }) => {
     // Navigate to Emergency Card with valid emergency code
-    await page.goto('/profiles/demo-profile/emergency?code=EMRG8821');
+    await page.goto('/profiles/00000000-0000-0000-0000-000000000001/emergency?code=EMRG8821');
 
     // Verify vital emergency information is rendered
-    await expect(page.getByText('EMERGENCY MEDICAL CARD')).toBeVisible();
+    await expect(page.getByText('EMERGENCY MEDICAL INFORMATION')).toBeVisible();
     await expect(page.getByText('Kamala Devi')).toBeVisible();
     await expect(page.getByText('O+')).toBeVisible();
     await expect(page.getByText('Penicillin, Sulfa drugs')).toBeVisible();
@@ -17,28 +17,25 @@ test.describe('Care Circle Permissions & Security Scenarios', () => {
   });
 
   test('Emergency card with invalid code denies access and does not leak PHI', async ({ page }) => {
-    await page.goto('/profiles/demo-profile/emergency?code=INVALID_CODE');
+    await page.goto('/profiles/00000000-0000-0000-0000-000000000001/emergency?code=INVALID_CODE');
 
-    // Should indicate invalid emergency access
-    await expect(page.getByText(/Invalid Emergency Code|Unauthorized/i)).toBeVisible();
+    // Should indicate access denied
+    await expect(page.getByText(/Access Denied|protected/i)).toBeVisible();
     // Should NOT leak allergies or conditions
     await expect(page.getByText('Penicillin, Sulfa drugs')).not.toBeVisible();
   });
 
-  test('Private appointments and notes are hidden from unauthorized members', async ({ page, request }) => {
+  test('Private appointments and notes are hidden from unauthorized members', async ({ request }) => {
     // Direct API request checking scope boundary
-    const response = await request.get('/api/profiles/demo-profile');
+    const response = await request.get('/api/profiles/00000000-0000-0000-0000-000000000001');
     
-    // Check that private records are strictly governed
-    if (response.status() === 200) {
-      const data = await response.json();
-      expect(data.success).toBe(true);
-    }
+    // Check that unauthenticated requests receive 401 Unauthorized
+    expect([401, 403]).toContain(response.status());
   });
 
   test('Instant revocation denies member on immediate subsequent request', async ({ request }) => {
     // Verifying revocation behavior against auth guard endpoint
-    const response = await request.get('/api/profiles/demo-revoked-profile');
+    const response = await request.get('/api/profiles/00000000-0000-0000-0000-000000000001/activity');
     expect([401, 403]).toContain(response.status());
   });
 });

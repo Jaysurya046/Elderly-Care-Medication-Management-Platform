@@ -9,3 +9,18 @@ allowBuilds:
   msgpackr-extract: true
   prisma: true
   sharp: true
+
+overrides:
+  '@vitest/mocker@>=2.1.0-beta.7 <4.1.12': ^4.1.12
+  deepmerge-ts@<8.0.0: ^8.0.0
+  effect@<=3.22.0: ^3.22.1
+  esbuild@<=0.24.2: ^0.25.0
+  nodemailer@<=10.0.5: ^10.0.6
+  nodemailer@>=3.0.0 <10.1.4: ^10.1.4
+  postcss@<=8.5.22: ^8.5.23
+  prismjs@<1.30.0: ^1.30.0
+  tinypool@<2.1.2: ^2.1.2
+  vite@<=6.4.3: ^6.4.4
+  vitest@<3.2.6: ^3.2.6
+  vitest@>=2.1.0 <4.1.11: ^4.1.11
+  zod@<4.6.6: ^4.6.6

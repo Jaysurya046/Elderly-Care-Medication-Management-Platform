@@ -76,11 +76,12 @@ This document records architectural, technical, and domain decisions made throug
 - **Decision**: Bundle `apps/worker` via `tsup` inlining internal monorepo packages (`@elder-care/core`, `@elder-care/db`, `@elder-care/email`) into `dist/index.js`.
 - **Rationale**: Eliminates runtime Node.js ESM module resolution errors (`ERR_MODULE_NOT_FOUND` and `.ts` extension mismatch) in production.
 
-### DEC-011: Prisma Migrations with Drift Detection in CI
-- **Date**: 2026-11-21
-- **Status**: Accepted
+### DEC-011: Prisma Migrations with Drift Detection in CI (Corrected in Phase 8d-3)
+- **Date**: 2026-11-21 (Corrected: 2026-11-26)
+- **Status**: Accepted (Amended)
 - **Context**: Database schema lifecycle and CI verification.
 - **Decision**: Replace `prisma db push` with committed SQL migrations under `packages/db/prisma/migrations/` and enforce a drift check in CI via `prisma migrate diff --exit-code`.
+- **Correction Note (Phase 8d-3)**: The original implementation in `.github/workflows/ci.yml` executed `prisma migrate diff ... --script`, which generated a diff script but always exited with status 0 even when schema drift was present. During Phase 8d-3 audit, this was corrected by replacing `--script` with `--exit-code`, guaranteeing that any undetected migration drift causes immediate CI pipeline failure.
 - **Rationale**: Guarantees deterministic, traceable database schema evolution with automated drift prevention.
 
 ### DEC-012: Atomic Dose Transitions and Zero-Floor Stock Decrement
@@ -110,9 +111,9 @@ This document records architectural, technical, and domain decisions made throug
   6. Route guard verification strengthened using TypeScript AST traversal to verify that every exported HTTP method directly invokes `requireProfileAccess`.
 - **Rationale**: Direct compliance with Phase 1c security mandates and Section 4/8/9 of Goal.md.
 
-### DEC-015: Real Authentication, Password Reset, Session Revocation, and Edge Middleware (Phase 2)
-- **Date**: 2026-11-22
-- **Status**: Accepted
+### DEC-015: Real Authentication, Password Reset, Session Revocation, and Edge Middleware (Phase 2 - Corrected in Phase 8a)
+- **Date**: 2026-11-22 (Corrected: 2026-11-23)
+- **Status**: Accepted (Amended)
 - **Context**: User onboarding, authentication lifecycle, 2FA/TOTP verification, cross-device session revocation, password reset security, and route protection.
 - **Decision**:
   1. Dedicated sign-up flow (`POST /api/auth/signup`) records consent version (`v1.0`) and timestamp in the user record, hashes passwords via Argon2id, creates an initial user profile, and establishes an authenticated session.
@@ -120,8 +121,12 @@ This document records architectural, technical, and domain decisions made throug
   3. Password reset uses 32-byte cryptographically secure random tokens stored strictly as SHA-256 hashes (`PasswordResetToken` table) with 1-hour expiration and Redis rate limiting (3 requests per 15 mins). Confirming a password reset resets the password and atomically invalidates all active sessions for that user across all devices.
   4. Passcode management allows setting 4-6 digit numeric PINs (Argon2id hashed) and verification bound to the authenticated user's session.
   5. Session management (`/api/auth/sessions`) lists all active sessions and allows revocation of specific sessions or all other sessions. Session cookies are configured with `httpOnly: true`, `SameSite: 'lax'`, and `secure: true` in production.
-  6. Next.js Edge Middleware (`apps/web/src/middleware.ts`) protects routes (`/senior`, `/dashboard`, `/profiles/*`), redirecting unauthenticated users to `/login` while explicitly exempting emergency paths (`/emergency`, `/profiles/[id]/emergency`).
+  6. Next.js Edge Middleware (`apps/web/src/middleware.ts`) protects routes (`/senior`, `/dashboard`, `/profiles/*`), redirecting unauthenticated users to `/login` while explicitly exempting emergency paths.
   7. Seed script (`packages/db/prisma/seed.ts`) guarded with `guardSeedExecution()`, failing immediately if executed under `NODE_ENV === 'production'`.
+- **Correction Note (Phase 8a)**:
+  - *Middleware Regex Boundary*: The original middleware regex was loose (`/^\/profiles\/[^/]+\/emergency/`), inadvertently exempting sub-paths. Corrected to exact regex `/^\/profiles\/[^/]+\/emergency$/` and `/api/emergency`.
+  - *Session Storage at Rest*: Plaintext session tokens were originally stored in PostgreSQL. Corrected to store strictly SHA-256 hashed session tokens at rest with client IP and userAgent metadata.
+  - *Emergency Card Architecture*: Converted from a client component to a Server Component that renders zero PHI before validating caller permissions or the emergency code.
 - **Rationale**: Meets all Phase 2 requirements for robust, auditable user authentication and immediate session invalidation without token drift.
 
 ### DEC-016: Complete API Surface and AST Security Enforcement (Phase 3)
@@ -141,19 +146,26 @@ This document records architectural, technical, and domain decisions made throug
   10. Every exported HTTP method across all routes directly invokes `requireProfileAccess`, verified by TypeScript AST static analysis.
 - **Rationale**: Full compliance with Section 4, 6, 8, 9, and Phase 3 API specifications.
 
-### DEC-017: Background Worker Architecture, Jobs & Graceful Shutdown (Phase 4)
-- **Date**: 2026-11-22
-- **Status**: Accepted
+### DEC-017: Background Worker Architecture, Jobs & Graceful Shutdown (Phase 4 - Corrected in Phase 8b & 8d)
+- **Date**: 2026-11-22 (Corrected: 2026-11-26)
+- **Status**: Accepted (Amended)
 - **Context**: Reliable, scheduled, and idempotent background processing for medication dose generation, dose reminders, escalation, auto-miss transitions, stock alerts, appointment reminders, and GDPR/health data scheduled deletions.
 - **Decision**:
   1. Built background worker service powered by BullMQ and Redis connection pool (`apps/worker`), packaged cleanly via `tsup` targeting Node 22 ESM (`dist/index.js`).
-  2. Implemented 5 key asynchronous job processors:
+  2. Implemented key asynchronous job processors:
      - `dose-generation`: Generates daily scheduled doses idempotently using composite keys (`profileId:medicationId:date`).
      - `dose-reminders`: Evaluates quiet hours, notification channels (email/push/SMS), and escalates missed doses to primary caregivers.
      - `auto-miss`: Bounded batch scanner (`take: 100`) executing atomic conditional state transitions (`updateMany({ where: { status: { in: ['PENDING', 'SNOOZED'] } } })`) to mark expired doses as `MISSED` with explicit `DoseEventAction` tracking.
      - `appointment-reminders`: Evaluates multi-window reminder offsets (7 days, 24 hours, 2 hours), tracks deduplicated alerts via `referenceKey`, and dispatches emails respecting privacy settings.
      - `scheduled-deletion`: Enforces data lifecycle deletion for profiles where `deletionRequestedAt <= now - 30 days`, cascades profile deletion, and records `DATA:DELETE` audit event.
   3. Worker registers repeat cron schedules and implements robust graceful shutdown on `SIGTERM` and `SIGINT`, awaiting job completion via `worker.close()` and closing the Redis connection cleanly before exiting.
+- **Correction Note (Phase 8b & 8d)**:
+  - *Quiet Hours Deferral*: Dose reminders scheduled during quiet hours (22:00–06:30) were originally dropped; corrected in Phase 8d to defer to 06:30 local release.
+  - *Missed-Dose Alerts*: `auto-miss` job originally marked doses missed without emailing the elder; corrected to dispatch `MissedDoseEmail` (`DOSE_MISSED`) to the elder upon grace expiration.
+  - *Due-Now & Leave-By Alerts*: Added `DoseDueNowEmail` at scheduled dose time and travel-aware appointment alerts (`startsAt - travelMinutes`).
+  - *Notification Retries with Backoff*: Created `processNotificationRetries` retrying failed notifications with exponential backoff (up to 3 attempts).
+  - *Unique-Key Concurrency Race*: Handled Prisma `P2002` violations in `processLowStockAlerts` to prevent worker crash races on concurrent execution.
+  - *Audit Log FK Decoupling*: Dropped foreign key constraints between `care_profiles` and `audit_logs` so cascade profile deletion preserves immutable audit trails.
 - **Rationale**: Fulfills Phase 4 mandates and Sections 5, 8, 10, and 13 of Goal.md.
 
 ### DEC-018: Interactive Web UI Wiring, Offline Queue, and Passcode Exit Gate (Phase 5)
@@ -269,3 +281,73 @@ This document records architectural, technical, and domain decisions made throug
   5. Multi-Language Support (i18n): Implemented `LanguageProvider`, `LanguageSelector`, and `useTranslation` hook in `@/lib/i18n.tsx` supporting English, Spanish (`es`), and Hindi (`hi`) with automatic English fallback.
   6. Service Worker & Offline Sync: Added service worker (`apps/web/public/sw.js`) and offline queue manager (`@/lib/offline-queue.ts`) generating client action IDs (`clientActionId`) and gracefully dropping actions on HTTP 409 Conflict.
 - **Rationale**: Mandated by Goal.md Section 8, 9, and Phase 8d UI/accessibility specifications.
+
+### DEC-028: Infrastructure Hardening, Dockerfile Runner pnpm, Strict Nonce CSP, and Playwright Seeded CI (Phase 8d-3)
+- **Date**: 2026-11-26
+- **Status**: Accepted
+- **Context**: Production container images, script security policies without `unsafe-eval`, rigorous CI drift checking, and real authenticated Playwright E2E verification.
+- **Decision**:
+  1. Dockerfile Runner Stages: Both `apps/web/Dockerfile` and `apps/worker/Dockerfile` runner stages inherit from `base` (`FROM base AS runner`), ensuring that corepack-managed `pnpm` is available in runner environments. In `apps/worker/Dockerfile`, the runner directly executes `node apps/worker/dist/index.js` with copies of node_modules, generated Prisma client, and binary engines. In `apps/worker/tsup.config.ts`, `@prisma/client` and `.prisma/client` are explicitly marked external.
+  2. Strict Content Security Policy: Completely removed `'unsafe-eval'` from `next.config.ts` security headers. Configured per-request cryptographic nonces (`crypto.randomUUID()`) in Edge Middleware (`apps/web/src/middleware.ts`) forwarded via `x-nonce`.
+  3. CI Pipeline Hardening: Enforced `prisma migrate diff --exit-code` in `.github/workflows/ci.yml` so any migration drift immediately fails CI. Added dependency vulnerability audit with `pnpm audit --audit-level=high` (0 high/critical vulnerabilities). Added automated database seeding (`pnpm db:seed`) and Playwright E2E execution (`pnpm test:e2e`) on the live PostgreSQL and Redis stack.
+  4. Playwright E2E Suite Rewrite: Rewrote all E2E specs in `apps/web/e2e/` (`accessibility.spec.ts`, `dose-flow.spec.ts`, `care-circle-permissions.spec.ts`) to authenticate first via `/login` and `/api/auth/signin` before asserting real application states on `/senior` and `/dashboard`. Corrected heading and text assertions (such as `Today's Medicines`, `EMERGENCY MEDICAL INFORMATION`, and status announcements). Ran automated axe accessibility audits verifying 0 critical or serious violations.
+- **Rationale**: Fulfills Phase 8d-3 mandates, Section 3, 8, 9, and 13 of Goal.md.
+
+---
+
+## Dated Phase 8 Changelog
+
+### 2026-11-23 — Phase 8a: Leaks and Authorization Hardening
+- Stripped all secrets (`passwordHash`, `passcodeHash`, `totpSecret`, `tokenHash`, session tokens) across every API route with explicit Prisma `select` clauses.
+- Gated `/api/auth/passcode` behind caller profile OWNER or self-user checks with Zod validation and CSRF protection.
+- Enforced 15-minute expiring HMAC signed links on export with CSV formula escaping (`=`, `+`, `-`, `@`, `\t`, `\r`).
+- Gated appointment and medication names in reminder/low-stock emails behind `emailShowsMedicineNames` privacy flag and HTML-escaped all text.
+- Converted emergency card to a Server Component with zero PHI returned on authorization failure; fixed middleware regex to `/^\/profiles\/[^/]+\/emergency$/`.
+- SHA-256 hashed session tokens at rest in PostgreSQL, capturing client IP and user agent.
+- HMAC-keyed client IP anonymization with server secret (`AUDIT_HMAC_SECRET`).
+
+### 2026-11-24 — Phase 8b: Deletion and Errors
+- Dropped FK constraint between `care_profiles` and `audit_logs` (`20261122030000_audit_log_drop_fk`), preventing cascade update errors on append-only audit trigger.
+- Computed hard-delete date as `deletionRequestedAt + 30 days`; added OWNER deletion cancellation button and banner.
+- Replaced plain `throw new Error(...)` across all domain services with typed errors (`ValidationError`, `AuthError`, `ConflictError`, `RateLimitError`, `ServiceUnavailableError`).
+- Refactored rate limiter to connect eagerly and use atomic Lua script for `INCR` + `EXPIRE`.
+
+### 2026-11-25 — Phase 8b-Fix: Rate Limiter Infrastructure Differentiation & Scheduled Deletions Hardening
+- Differentiated infrastructure downtime (HTTP 503) from quota exhaustion (HTTP 429) in rate limiter.
+- Added route-level error mapping tests: wrong password (401), duplicate email (409), Redis down (503), 6th failed login (429).
+- Hardened Redis recovery on client reconnection and URL switches.
+- Hardened `processScheduledDeletions` with bounded batches (`take: 50`), per-profile try/catch, session revocation, and owner account soft-deletion.
+- Enforced hard test failures when `REQUIRE_DB=1` or `CI=true` and database is unreachable.
+
+### 2026-11-26 — Phase 8c: End-to-End Flows (Part 1 & Part 2)
+- Added user onboarding during signup (`name`, `dateOfBirth`, `timezone`, `bloodType`, `consentVersion: 'v1.0'`) and multi-profile switcher.
+- Built `/invite/accept` page and API, elder confirmation modal, member scope editing, ownership transfer, and emergency code rotation.
+- Built secure password reset flow with email notification, 1-hour expiry, rate limiting, and zero token leakage in API responses.
+- Implemented two-step TOTP enrollment and activation.
+- Added `snoozedUntil` column (`20261123000000_add_snoozed_until`) and reminder rescheduling while measuring auto-miss grace from `scheduledAt`.
+- Deactivating medications cancels all future scheduled doses; background workers skip inactive medicines.
+- Removed `CORRECTION` from general action route; enforced mandatory non-empty reason on dedicated correction endpoint.
+
+### 2026-11-26 — Phase 8d-1: Timezones, Worker Notifications & Email Alerts
+- Rebuilt `expandSchedule` in `@elder-care/core` using normalized UTC calendar dates and `fromZonedTime`, eliminating host machine timezone pollution across all timezones, DST transitions, midnight rollovers, and leap days.
+- Deferred quiet hours doses to 06:30 local time release (no dropped notifications).
+- Implemented `notification-retries.job.ts` with exponential backoff for failed notifications.
+- Intercepted Prisma `P2002` unique constraint violations in `low-stock.job.ts` to prevent worker crash races.
+- Implemented `MissedDoseEmail`, `DoseDueNowEmail`, and travel-aware `AppointmentLeaveBy` alerts.
+
+### 2026-11-26 — Phase 8d-2: UI Modernization, Accessibility & Offline
+- Scaled root `<html>` font-size for text size adjustment (`16px`, `18px`, `20px`).
+- Configured CSS variables for colors, ensuring WCAG AAA (>= 7:1) contrast ratios in high-contrast mode.
+- Scoped 48px minimum touch target rule to interactive controls.
+- Replaced all `window.confirm` calls with accessible Radix modal dialogs (`ConfirmDialog`).
+- Displayed 7-day adherence %, 30-day adherence %, clean streak count, and deterministic missed-dose pattern insights.
+- Implemented multi-language support (EN, ES, HI) with `<LanguageSelector />` and English fallback.
+- Built real `GET /api/profiles/[id]/audit-logs` endpoint with AST route guard verification.
+- Implemented Service Worker (`sw.js`) and offline queue with `clientActionId` and drop-on-409.
+
+### 2026-11-26 — Phase 8d-3: Infra, Dockerfiles, Strict CSP & Seeded CI
+- Updated Dockerfiles for web and worker to include `pnpm` in runner stages and direct node distribution execution.
+- Removed `'unsafe-eval'` from CSP headers and added per-request nonces in middleware.
+- Hardened CI workflow with `prisma migrate diff --exit-code`, `pnpm audit --audit-level=high` (0 high/critical vulnerabilities), database seeding, and Playwright E2E suite.
+- Rewrote Playwright E2E test suite to authenticate first before scanning `/senior` and `/dashboard`, and updated real accessibility audit records in `docs/ACCESSIBILITY.md`.
+- Rewrote `docs/STATUS.md` from scratch against `Goal.md §13` with concrete proving test names and commands.

@@ -16,10 +16,15 @@ RUN pnpm db:generate
 RUN pnpm --filter @elder-care/core build
 RUN pnpm --filter @elder-care/worker build
 
-FROM node:22-alpine AS runner
+FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-COPY --from=builder /app ./
+# Copy node_modules, generated prisma client and binary engine, and worker distribution
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages/db/node_modules ./packages/db/node_modules
+COPY --from=builder /app/apps/worker/dist ./apps/worker/dist
+COPY --from=builder /app/apps/worker/package.json ./apps/worker/package.json
+COPY --from=builder /app/package.json ./package.json
 
-CMD ["pnpm", "--filter", "@elder-care/worker", "start"]
+CMD ["node", "apps/worker/dist/index.js"]

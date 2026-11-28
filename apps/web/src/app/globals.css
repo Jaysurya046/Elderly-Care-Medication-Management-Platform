@@ -41,15 +41,45 @@ body.high-contrast {
   --border: #ffffff;
   --primary: #ffff00;
   --primary-foreground: #000000;
-  --focus-ring: #ffffff;
+  --focus-ring: #ffff00;
+  background-color: #000000 !important;
+  color: #ffffff !important;
 }
 
 body.high-contrast * {
   border-color: var(--border) !important;
 }
 
-body.high-contrast button {
+body.high-contrast div,
+body.high-contrast section,
+body.high-contrast header,
+body.high-contrast main,
+body.high-contrast nav,
+body.high-contrast p,
+body.high-contrast span,
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast h4,
+body.high-contrast label {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+body.high-contrast button,
+body.high-contrast select,
+body.high-contrast input,
+body.high-contrast a[href] {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
   border-width: 2px !important;
+  border-color: #ffffff !important;
+}
+
+body.high-contrast button svg,
+body.high-contrast select option {
+  color: #ffff00 !important;
+  background-color: #000000 !important;
 }
 
 /* Focus styles for keyboard accessibility */

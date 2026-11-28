@@ -19,6 +19,7 @@ test.describe('WCAG 2.2 AA Accessibility Audits', () => {
     await signInAsKamala(page);
     await page.goto('/senior');
     await page.waitForSelector('header h1', { state: 'visible', timeout: 10000 });
+    await expect(page.getByText(/Loading your medication schedule/i)).toBeHidden({ timeout: 10000 });
 
     // Check initial Senior Mode accessibility with axe
     const accessibilityScanResults = await new AxeBuilder({ page })
@@ -37,6 +38,7 @@ test.describe('WCAG 2.2 AA Accessibility Audits', () => {
     await signInAsKamala(page);
     await page.goto('/senior');
     await page.waitForSelector('header h1', { state: 'visible', timeout: 10000 });
+    await expect(page.getByText(/Loading your medication schedule/i)).toBeHidden({ timeout: 10000 });
 
     const highContrastToggle = page.getByRole('button', { name: /high contrast|black & white/i });
     if (await highContrastToggle.isVisible()) {

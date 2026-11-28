@@ -17,12 +17,13 @@ test.describe('Senior Mode Dose Taking & Keyboard Flow', () => {
     await signInAsKamala(page);
     await page.goto('/senior');
     await page.waitForSelector('header h1', { state: 'visible', timeout: 10000 });
+    await expect(page.getByText(/Loading your medication schedule/i)).toBeHidden({ timeout: 10000 });
 
     // Verify Senior Mode heading
     await expect(page.getByRole('heading', { name: /Today's Medicines/i })).toBeVisible();
 
     // Verify read-aloud button exists and meets minimum 48px touch target
-    const readAloudBtn = page.getByRole('button', { name: /Listen|Read Aloud/i });
+    const readAloudBtn = page.getByRole('button', { name: /Listen|Read Aloud/i }).first();
     if (await readAloudBtn.isVisible()) {
       const box = await readAloudBtn.boundingBox();
       if (box) {
@@ -44,6 +45,7 @@ test.describe('Senior Mode Dose Taking & Keyboard Flow', () => {
     await signInAsKamala(page);
     await page.goto('/senior');
     await page.waitForSelector('header h1', { state: 'visible', timeout: 10000 });
+    await expect(page.getByText(/Loading your medication schedule/i)).toBeHidden({ timeout: 10000 });
 
     // Use Tab key to navigate from top of page through interactive elements
     await page.keyboard.press('Tab');
@@ -70,8 +72,9 @@ test.describe('Senior Mode Dose Taking & Keyboard Flow', () => {
     await signInAsKamala(page);
     await page.goto('/senior');
     await page.waitForSelector('header h1', { state: 'visible', timeout: 10000 });
+    await expect(page.getByText(/Loading your medication schedule/i)).toBeHidden({ timeout: 10000 });
 
-    const textSizeBtn = page.getByRole('button', { name: /Large text size|A\+/i });
+    const textSizeBtn = page.getByRole('button', { name: /^A\+ Large text size$/i });
     if (await textSizeBtn.isVisible()) {
       await textSizeBtn.click();
       // Verify body class or document attribute scales

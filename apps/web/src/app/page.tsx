@@ -54,7 +54,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/dashboard"
-            className="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-emerald-600 text-white text-xl font-bold hover:bg-emerald-700 focus-visible:ring-4 focus-visible:ring-emerald-400 transition-all text-center min-h-[56px]"
+            className="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-emerald-700 text-white text-xl font-bold hover:bg-emerald-800 focus-visible:ring-4 focus-visible:ring-emerald-400 transition-all text-center min-h-[56px]"
           >
             Open Care Dashboard (/dashboard)
           </Link>

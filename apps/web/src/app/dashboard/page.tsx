@@ -824,7 +824,7 @@ export default function CareCircleDashboardPage() {
             </div>
           ) : (
             <span
-              className="px-3 py-2 rounded-xl bg-slate-100 text-slate-500 text-xs font-semibold flex items-center gap-1.5"
+              className="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5"
               title="Emergency code is protected and restricted to the profile OWNER"
             >
               <Lock className="w-4 h-4" />
@@ -1914,7 +1914,7 @@ export default function CareCircleDashboardPage() {
               <button
                 type="button"
                 onClick={() => handleConfirmMember(elderConfirmMemberModal.id, elderConfirmScopes)}
-                className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                className="flex-1 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold"
               >
                 Confirm & Grant Access
               </button>

@@ -498,7 +498,7 @@ export default function SeniorModePage() {
               className={`px-3 py-1.5 rounded-md font-bold text-sm min-h-[40px] ${
                 textSize === 'normal' ? 'bg-white shadow text-blue-700' : 'text-slate-700'
               }`}
-              aria-label="Standard text size"
+              aria-label="A Standard text size"
             >
               A
             </button>
@@ -507,7 +507,7 @@ export default function SeniorModePage() {
               className={`px-3 py-1.5 rounded-md font-bold text-base min-h-[40px] ${
                 textSize === 'large' ? 'bg-white shadow text-blue-700' : 'text-slate-700'
               }`}
-              aria-label="Large text size"
+              aria-label="A+ Large text size"
             >
               A+
             </button>
@@ -516,7 +516,7 @@ export default function SeniorModePage() {
               className={`px-3 py-1.5 rounded-md font-bold text-lg min-h-[40px] ${
                 textSize === 'xlarge' ? 'bg-white shadow text-blue-700' : 'text-slate-700'
               }`}
-              aria-label="Extra large text size"
+              aria-label="A++ Extra large text size"
             >
               A++
             </button>
@@ -546,7 +546,7 @@ export default function SeniorModePage() {
               setExitModalOpen(true);
             }}
             className="flex items-center gap-2 px-4 py-2 rounded-lg font-bold border-2 border-slate-300 text-slate-700 hover:bg-slate-100 min-h-[48px]"
-            aria-label="Exit Senior Mode to Dashboard (PIN required)"
+            aria-label="Exit Mode to Dashboard (PIN required)"
           >
             <Lock className="w-5 h-5 text-slate-500" />
             <span>Exit Mode</span>
@@ -625,7 +625,7 @@ export default function SeniorModePage() {
                 <button
                   disabled={submittingAction}
                   onClick={() => handleTakeDose(nextDose.id)}
-                  className="w-full py-5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-2xl font-black shadow-md focus-visible:ring-4 focus-visible:ring-emerald-400 min-h-[64px] flex items-center justify-center gap-3 active:scale-[0.99] transition-transform"
+                  className="w-full py-5 px-6 rounded-2xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-2xl font-black shadow-md focus-visible:ring-4 focus-visible:ring-emerald-400 min-h-[64px] flex items-center justify-center gap-3 active:scale-[0.99] transition-transform"
                 >
                   <CheckCircle2 className="w-8 h-8 shrink-0" />
                   <span>I Took This Medicine</span>
@@ -685,7 +685,7 @@ export default function SeniorModePage() {
                     />
                   ))}
                 {doses.filter((d) => d.block === 'MORNING').length === 0 && (
-                  <p className="text-slate-500 italic text-lg">No morning medicines scheduled.</p>
+                  <p className="text-slate-600 italic text-lg">No morning medicines scheduled.</p>
                 )}
               </div>
             </section>
@@ -711,7 +711,7 @@ export default function SeniorModePage() {
                     />
                   ))}
                 {doses.filter((d) => d.block === 'AFTERNOON').length === 0 && (
-                  <p className="text-slate-500 italic text-lg">No afternoon medicines scheduled.</p>
+                  <p className="text-slate-600 italic text-lg">No afternoon medicines scheduled.</p>
                 )}
               </div>
             </section>
@@ -737,7 +737,7 @@ export default function SeniorModePage() {
                     />
                   ))}
                 {doses.filter((d) => d.block === 'EVENING').length === 0 && (
-                  <p className="text-slate-500 italic text-lg">No evening medicines scheduled.</p>
+                  <p className="text-slate-600 italic text-lg">No evening medicines scheduled.</p>
                 )}
               </div>
             </section>
@@ -763,7 +763,7 @@ export default function SeniorModePage() {
                     />
                   ))}
                 {doses.filter((d) => d.block === 'BEDTIME').length === 0 && (
-                  <p className="text-slate-500 italic text-lg">No bedtime medicines scheduled.</p>
+                  <p className="text-slate-600 italic text-lg">No bedtime medicines scheduled.</p>
                 )}
               </div>
             </section>
@@ -933,8 +933,8 @@ function DoseCard({
               </span>
             )}
           </div>
-          <p className="text-base text-slate-600 mb-1">{dose.instructions}</p>
-          <p className="text-sm font-semibold text-slate-500">Scheduled: {dose.timeStr}</p>
+          <p className="text-base text-slate-700 mb-1">{dose.instructions}</p>
+          <p className="text-sm font-semibold text-slate-700">Scheduled: {dose.timeStr}</p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -957,7 +957,7 @@ function DoseCard({
             <div className="flex items-center gap-2">
               <button
                 onClick={onTake}
-                className="py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg min-h-[48px] shadow-sm active:scale-95 transition-transform"
+                className="py-3 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-lg min-h-[48px] shadow-sm active:scale-95 transition-transform"
               >
                 Take Now
               </button>

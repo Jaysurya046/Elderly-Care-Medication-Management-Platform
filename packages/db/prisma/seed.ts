@@ -149,7 +149,7 @@ async function main() {
     },
   });
 
-  await prisma.schedule.create({
+  const scheduleMetformin = await prisma.schedule.create({
     data: {
       medicationId: medMetformin.id,
       rrule: 'FREQ=DAILY;INTERVAL=1',
@@ -178,7 +178,7 @@ async function main() {
     },
   });
 
-  await prisma.schedule.create({
+  const scheduleTelmisartan = await prisma.schedule.create({
     data: {
       medicationId: medTelmisartan.id,
       rrule: 'FREQ=DAILY;INTERVAL=1',
@@ -207,7 +207,7 @@ async function main() {
     },
   });
 
-  await prisma.schedule.create({
+  const scheduleCalcium = await prisma.schedule.create({
     data: {
       medicationId: medCalcium.id,
       rrule: 'FREQ=DAILY;INTERVAL=1',
@@ -217,6 +217,40 @@ async function main() {
       snoozeMinutes: 15,
       escalateToCaregivers: false,
     },
+  });
+
+  // Seed today's PENDING dose events for Kamala in Asia/Kolkata so Senior Mode renders an active timeline
+  const istFormatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  const todayIstStr = istFormatter.format(new Date());
+  await prisma.doseEvent.createMany({
+    data: [
+      {
+        scheduleId: scheduleTelmisartan.id,
+        profileId: profileKamala.id,
+        scheduledAt: new Date(`${todayIstStr}T02:30:00.000Z`), // 08:00 IST
+      },
+      {
+        scheduleId: scheduleMetformin.id,
+        profileId: profileKamala.id,
+        scheduledAt: new Date(`${todayIstStr}T02:35:00.000Z`), // 08:05 IST
+      },
+      {
+        scheduleId: scheduleCalcium.id,
+        profileId: profileKamala.id,
+        scheduledAt: new Date(`${todayIstStr}T07:30:00.000Z`), // 13:00 IST
+      },
+      {
+        scheduleId: scheduleMetformin.id,
+        profileId: profileKamala.id,
+        scheduledAt: new Date(`${todayIstStr}T14:30:00.000Z`), // 20:00 IST
+      },
+    ],
+    skipDuplicates: true,
   });
 
   // Appointments for Kamala

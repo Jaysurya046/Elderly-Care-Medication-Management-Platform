@@ -8,7 +8,7 @@ async function signInAsKamala(page: Page) {
   await page.fill('#email', 'kamala@eldercare.demo');
   await page.fill('#password', 'Password123!');
   await page.click('button[type="submit"]');
-  await page.waitForURL(/\/(dashboard|senior)/, { timeout: 15000 });
+  await page.waitForURL(/\/(dashboard|senior)/, { timeout: 15000, waitUntil: 'domcontentloaded' });
 }
 
 test.describe('Senior Mode Dose Taking & Keyboard Flow', () => {

@@ -70,8 +70,7 @@ function LoginForm() {
       }
 
       // Successfully signed in with session cookie set by server
-      router.push(redirectUrl);
-      router.refresh();
+      window.location.href = redirectUrl;
     } catch {
       setErrorMessage('A network error occurred. Please try again.');
       setIsLoading(false);
@@ -246,11 +245,11 @@ function LoginForm() {
 
         {/* Demo Credentials block: strictly gated behind non-production environment */}
         {process.env.NODE_ENV !== 'production' && (
-          <div className="mt-8 text-center text-sm text-slate-500 border-t pt-4 bg-slate-50 p-3 rounded-xl border border-dashed border-slate-300">
-            <span className="font-bold text-xs uppercase tracking-wider text-slate-400 block mb-1">
+          <div className="mt-8 text-center text-sm text-slate-700 border-t pt-4 bg-slate-50 p-3 rounded-xl border border-dashed border-slate-400">
+            <span className="font-bold text-xs uppercase tracking-wider text-slate-800 block mb-1">
               Development Only Demo Credentials
             </span>
-            <p>
+            <p className="text-slate-800">
               <strong>Kamala:</strong> kamala@eldercare.demo (PIN: 1234) <br />
               <strong>Rajesh:</strong> rajesh@eldercare.demo (PIN: 5678)
             </p>

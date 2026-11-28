@@ -10,7 +10,7 @@ async function signInAsKamala(page: Page) {
   await page.fill('#password', 'Password123!');
   await page.click('button[type="submit"]');
   // Wait until redirect completes to dashboard or senior mode after /api/auth/signin response
-  await page.waitForURL(/\/(dashboard|senior)/, { timeout: 15000 });
+  await page.waitForURL(/\/(dashboard|senior)/, { timeout: 15000, waitUntil: 'domcontentloaded' });
 }
 
 test.describe('WCAG 2.2 AA Accessibility Audits', () => {

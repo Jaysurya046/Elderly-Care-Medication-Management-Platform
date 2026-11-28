@@ -20,7 +20,7 @@ test.describe('Care Circle Permissions & Security Scenarios', () => {
     await page.goto('/profiles/00000000-0000-0000-0000-000000000001/emergency?code=INVALID_CODE');
 
     // Should indicate access denied
-    await expect(page.getByText(/Access Denied|protected/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Access Denied/i })).toBeVisible();
     // Should NOT leak allergies or conditions
     await expect(page.getByText('Penicillin, Sulfa drugs')).not.toBeVisible();
   });

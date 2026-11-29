@@ -13,17 +13,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : 'button';
 
     const baseStyles =
-      'inline-flex items-center justify-center rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none';
+      'inline-flex items-center justify-center rounded-[4px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none';
 
     const variantStyles = {
-      primary: 'bg-emerald-700 text-white hover:bg-emerald-800 focus-visible:ring-emerald-500 shadow-sm',
-      secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200 focus-visible:ring-slate-400',
-      outline: 'border-2 border-slate-300 bg-white hover:bg-slate-50 focus-visible:ring-slate-400',
-      danger: 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500',
-      ghost: 'hover:bg-slate-100 text-slate-700 focus-visible:ring-slate-300',
-      // High contrast senior mode: 48px+ touch targets, clear tactile borders
+      primary: 'bg-[#1B4332] text-[#FBF8F1] border border-[#143326] hover:bg-[#143326] focus-visible:ring-[#1B4332]',
+      secondary: 'bg-[#EFE8D7] text-[#1E1B18] border border-[#C6BBA5] hover:bg-[#E5DCC7] focus-visible:ring-[#575046]',
+      outline: 'border border-[#2C2621] bg-[#FBF8F1] text-[#1E1B18] hover:bg-[#F2ECE0] focus-visible:ring-[#2C2621]',
+      danger: 'bg-[#A63A1E] text-[#FBF8F1] border border-[#822B14] hover:bg-[#8C2F17] focus-visible:ring-[#A63A1E]',
+      ghost: 'hover:bg-[#EFE8D7] text-[#1E1B18] focus-visible:ring-[#575046]',
+      // High contrast senior mode: 48px+ touch targets, crisp ink border
       senior:
-        'bg-blue-700 text-white hover:bg-blue-800 text-xl font-bold border-2 border-blue-900 shadow-md focus-visible:ring-blue-600 active:scale-[0.98]',
+        'bg-[#1B4332] text-[#FBF8F1] hover:bg-[#143326] text-xl font-bold border-2 border-[#0F291E] focus-visible:ring-[#1B4332] active:scale-[0.99]',
     };
 
     const sizeStyles = {

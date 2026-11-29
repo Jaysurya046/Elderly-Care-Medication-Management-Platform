@@ -60,12 +60,12 @@ export function ReadAloudButton({
     >
       {isSpeaking ? (
         <>
-          <VolumeX className="w-5 h-5 mr-2 text-rose-600 animate-pulse" />
+          <VolumeX className="w-5 h-5 mr-2 text-[#A63A1E] animate-pulse" />
           <span>Stop reading</span>
         </>
       ) : (
         <>
-          <Volume2 className="w-5 h-5 mr-2 text-blue-600" />
+          <Volume2 className="w-5 h-5 mr-2 text-[#1B4332]" />
           <span>{label}</span>
         </>
       )}

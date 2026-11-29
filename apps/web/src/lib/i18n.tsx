@@ -158,7 +158,7 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({ className =
         id="language-select"
         value={language}
         onChange={(e) => setLanguage(e.target.value as SupportedLanguage)}
-        className="text-xs font-semibold bg-white border border-slate-300 rounded-lg py-1 px-2 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="text-xs font-semibold bg-[#FBF8F1] border border-[#2C2621] rounded-[3px] py-1.5 px-2.5 text-[#1E1B18] focus:outline-none focus:ring-2 focus:ring-[#1B4332] min-h-[48px]"
       >
         <option value="en">English (US)</option>
         <option value="es">Español</option>

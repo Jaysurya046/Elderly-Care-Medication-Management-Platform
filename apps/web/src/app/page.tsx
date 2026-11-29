@@ -1,93 +1,167 @@
 import Link from 'next/link';
-import { Heart, ShieldCheck, Users, Clock, AlertTriangle } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
+import { LandingFolioLedger } from '@/components/landing-folio-ledger';
 
-export default function HomePage() {
+export default function LandingPage() {
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12">
-      <header className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 font-semibold text-sm mb-4">
-          <ShieldCheck className="w-4 h-4" />
-          Consent-Based Elder Healthcare
+    <div className="min-h-screen ledger-paper text-[#1E1B18] flex flex-col">
+      {/* Top Nameplate Strip */}
+      <header className="border-b border-[#2C2621] bg-[#FBF8F1]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="font-editorial text-2xl sm:text-[28px] font-bold tracking-tight text-[#1E1B18] flex items-center gap-2.5 min-h-[48px]"
+          >
+            <BookOpen className="w-6 h-6 text-[#1B4332] shrink-0 stroke-[1.75]" aria-hidden="true" />
+            <span>ElderCare</span>
+          </Link>
+
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-base font-medium text-[#1E1B18]">
+            <Link
+              href="/senior"
+              className="hover:text-[#1B4332] hover:underline underline-offset-4 py-2 px-1 flex items-center"
+            >
+              Daily Medicines
+            </Link>
+            <Link
+              href="/dashboard"
+              className="hover:text-[#1B4332] hover:underline underline-offset-4 py-2 px-1 flex items-center"
+            >
+              Care Circle
+            </Link>
+            <a
+              href="#emergency-format"
+              className="hover:text-[#1B4332] hover:underline underline-offset-4 py-2 px-1 flex items-center"
+            >
+              Emergency Sheet
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="px-5 py-2.5 rounded-[4px] border border-[#2C2621] bg-[#FBF8F1] hover:bg-[#EFE8D7] text-[#1E1B18] font-semibold text-base min-h-[48px] inline-flex items-center justify-center transition-colors"
+            >
+              Sign In
+            </Link>
+          </div>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-          Elder Care & Medication Platform
-        </h1>
-        <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-          Clear, large-text medicine schedules for older adults, with real-time updates and peace of
-          mind for family caregivers.
-        </p>
       </header>
 
-      {/* Two Entry Points */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        {/* Senior Mode Card */}
-        <div className="bg-white p-8 rounded-2xl border-2 border-blue-200 shadow-md hover:border-blue-500 transition-colors flex flex-col justify-between">
-          <div>
-            <div className="w-14 h-14 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-6">
-              <Clock className="w-8 h-8" />
+      {/* Open Two-Column Household Folio */}
+      <div className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start">
+          {/* Left Page of Folio */}
+          <div className="lg:col-span-6 lg:pr-10 lg:border-r lg:border-dashed lg:border-[#7B7062] space-y-6">
+            <h1 className="font-editorial text-4xl sm:text-5xl font-bold leading-[1.12] text-[#1E1B18]">
+              Daily medicines, kept in clear order for elders and their circle
+            </h1>
+
+            <p className="text-lg sm:text-[19px] leading-relaxed text-[#3D3730] max-w-xl">
+              A calm daily record for older adults to track morning, afternoon, and evening doses
+              independently, while trusted family stay informed through clear, revocable consent.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href="/signup"
+                className="px-6 py-3.5 rounded-[4px] bg-[#1B4332] hover:bg-[#143326] text-[#FBF8F1] border border-[#0F291E] font-semibold text-base min-h-[48px] inline-flex items-center justify-center transition-colors"
+              >
+                Begin Profile Setup
+              </Link>
+              <Link
+                href="/login"
+                className="px-6 py-3.5 rounded-[4px] border border-[#2C2621] bg-[#FBF8F1] hover:bg-[#EFE8D7] text-[#1E1B18] font-semibold text-base min-h-[48px] inline-flex items-center justify-center transition-colors"
+              >
+                Sign In with Quick PIN
+              </Link>
             </div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">Senior Mode</h2>
-            <p className="text-slate-600 text-lg mb-6 leading-relaxed">
-              Designed for ease and clarity. See today&apos;s medicines in large, easy-to-read blocks.
-              Tap once to confirm you took your dose, or listen to instructions read aloud.
+
+            <div className="pt-2">
+              <Link
+                href="/senior"
+                className="inline-flex items-center gap-2 text-base font-semibold text-[#1B4332] hover:text-[#143326] hover:underline underline-offset-4 min-h-[48px]"
+              >
+                <span>Open Senior Check-in Screen</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Page of Folio: Live Interactive Ledger Sheet */}
+          <div className="lg:col-span-6 lg:pl-10 space-y-3">
+            <LandingFolioLedger />
+            <p className="text-sm text-[#575046] leading-relaxed">
+              Click <strong className="text-[#1E1B18]">Mark Taken</strong> above to preview the one-tap daily
+              confirmation used inside Senior Mode. Offline actions queue locally and reconcile automatically when connected.
             </p>
           </div>
-          <Link
-            href="/senior"
-            className="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-blue-600 text-white text-xl font-bold hover:bg-blue-700 focus-visible:ring-4 focus-visible:ring-blue-400 transition-all text-center min-h-[56px]"
-          >
-            Open Senior Mode (/senior)
-          </Link>
         </div>
 
-        {/* Care Circle Dashboard Card */}
-        <div className="bg-white p-8 rounded-2xl border-2 border-emerald-200 shadow-md hover:border-emerald-500 transition-colors flex flex-col justify-between">
-          <div>
-            <div className="w-14 h-14 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-6">
-              <Users className="w-8 h-8" />
-            </div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">Care Circle Mode</h2>
-            <p className="text-slate-600 text-lg mb-6 leading-relaxed">
-              Full overview for family and caregivers. Manage prescriptions, monitor adherence
-              streaks, track doctor visits, and manage safety alerts.
-            </p>
-          </div>
-          <Link
-            href="/dashboard"
-            className="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-emerald-700 text-white text-xl font-bold hover:bg-emerald-800 focus-visible:ring-4 focus-visible:ring-emerald-400 transition-all text-center min-h-[56px]"
-          >
-            Open Care Dashboard (/dashboard)
-          </Link>
-        </div>
-      </div>
+        {/* Horizontal Folio Dividing Rule */}
+        <hr className="my-12 border-0 border-t border-[#2C2621]" />
 
-      {/* Emergency Access Banner */}
-      <div className="bg-rose-50 border-2 border-rose-300 rounded-xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <AlertTriangle className="w-8 h-8 text-rose-600 shrink-0" />
-          <div>
-            <h3 className="text-lg font-bold text-rose-900">Emergency Medical Card</h3>
-            <p className="text-rose-700 text-base">
-              First responders or clinics can access vital allergy and medication records with an
-              emergency code.
-            </p>
-          </div>
-        </div>
-        <Link
-          href="/profiles/demo/emergency?code=EMRG8821"
-          className="whitespace-nowrap px-5 py-3 rounded-lg bg-rose-600 text-white font-bold hover:bg-rose-700 focus-visible:ring-4 focus-visible:ring-rose-400 text-center"
+        {/* Two-Column Quiet Index Below */}
+        <section
+          id="emergency-format"
+          aria-label="Household privacy and emergency record overview"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0"
         >
-          View Emergency Card
-        </Link>
+          <div className="md:pr-10 md:border-r md:border-[#D2C8B4] space-y-3">
+            <h2 className="font-editorial text-2xl font-bold text-[#1E1B18]">
+              Revocable Care-Circle Permissions
+            </h2>
+            <p className="text-base text-[#3D3730] leading-relaxed">
+              The older adult owns their care profile. Every caregiver invitation specifies exact
+              scopes, private appointments and notes stay hidden per member, and access can be revoked
+              immediately at any moment.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 text-base font-semibold text-[#1B4332] hover:underline underline-offset-4 min-h-[48px]"
+              >
+                <span>Review Care Circle Dashboard</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="md:pl-10 space-y-3">
+            <h2 className="font-editorial text-2xl font-bold text-[#1E1B18]">
+              Printable Wallet &amp; Bedside Emergency Cards
+            </h2>
+            <p className="text-base text-[#3D3730] leading-relaxed">
+              Keep a concise, printer-ready medical record listing critical allergies, blood type,
+              chronic conditions, active medicines, and family phone numbers accessible via a revocable
+              8-character code such as{' '}
+              <span className="font-ledger-mono font-semibold text-[#1E1B18] whitespace-nowrap">
+                EC-8492-KX
+              </span>.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/signup"
+                className="inline-flex items-center gap-1.5 text-base font-semibold text-[#1B4332] hover:underline underline-offset-4 min-h-[48px]"
+              >
+                <span>Set up an emergency card profile</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
 
-      {/* Disclaimer Notice (Section 1, Principle 4) */}
-      <footer className="mt-12 text-center text-sm text-slate-500 border-t pt-6">
-        <p>
-          <strong>Notice:</strong> This software is not a substitute for professional medical
-          advice, diagnosis, or treatment. Always follow your prescribing physician&apos;s
-          instructions.
-        </p>
+      {/* Footer Ledger Line */}
+      <footer className="border-t border-[#D2C8B4] bg-[#F5F0E4] py-6 px-5 sm:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-[#575046]">
+          <p className="font-medium text-[#1E1B18]">
+            ElderCare — Household Medication &amp; Care Coordination Ledger
+          </p>
+          <p>
+            Software supports daily routine adherence and does not replace medical advice or diagnosis.
+          </p>
+        </div>
       </footer>
     </div>
   );

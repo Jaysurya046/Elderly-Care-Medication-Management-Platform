@@ -30,10 +30,10 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased font-sans">
+      <body className="min-h-screen bg-[#FBF8F1] text-[#1E1B18] antialiased font-sans">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-blue-700 focus:text-white focus:rounded-lg focus:shadow-lg focus:text-lg focus:font-bold"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-[#1B4332] focus:text-[#FBF8F1] focus:rounded-[4px] focus:border-2 focus:border-[#2C2621] focus:text-lg focus:font-bold"
         >
           Skip to main content
         </a>

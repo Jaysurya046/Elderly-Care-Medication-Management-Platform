@@ -2,93 +2,203 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Root font-size scaling for text size accessibility (Section 7) */
-html,
-html[data-text-size="normal"] {
-  font-size: 16px;
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[data-text-size="normal"] {
+    font-size: 16px;
+  }
+
+  html[data-text-size="large"],
+  .text-large {
+    font-size: 18px;
+  }
+
+  html[data-text-size="xlarge"],
+  .text-xlarge {
+    font-size: 20px;
+  }
+
+  :root {
+    --background: #FBF8F1;
+    --foreground: #1E1B18;
+    --card: #FAF6EC;
+    --card-foreground: #1E1B18;
+    --border: #D2C8B4;
+    --border-ink: #2C2621;
+    --primary: #1B4332;
+    --primary-foreground: #FBF8F1;
+    --accent-urgent: #A63A1E;
+    --muted: #575046;
+    --focus-ring: #1B4332;
+    --font-serif: Georgia, 'Liberation Serif', 'Noto Serif', Cambria, 'Times New Roman', serif;
+    --font-sans: 'Segoe UI', 'Liberation Sans', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Mono', 'Liberation Mono', 'SFMono-Regular', monospace;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    margin: 0;
+    caret-color: var(--primary);
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #575046;
+    opacity: 1;
+  }
+
+  /* Subtle warm archival scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F3EDE0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #BEB29B;
+    border-radius: 3px;
+    border: 2px solid #F3EDE0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8D816C;
+  }
+
+  /* Focus ring standard across all interactive elements */
+  *:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
-html[data-text-size="large"],
-html.text-large {
-  font-size: 18px;
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
 }
 
-html[data-text-size="xlarge"],
-html.text-xlarge {
-  font-size: 20px;
+.font-ledger-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --border: #e2e8f0;
-  --primary: #1d4ed8;
-  --primary-foreground: #ffffff;
-  --focus-ring: #2563eb;
-  --senior-font-scale: 1rem;
+.ledger-paper {
+  background-color: #FBF8F1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    rgba(210, 200, 180, 0.48) 39px,
+    rgba(210, 200, 180, 0.48) 40px
+  );
 }
 
-/* High Contrast Mode (WCAG AAA >= 7:1 contrast compliance) */
-.high-contrast,
-[data-high-contrast="true"],
-body.high-contrast {
+/* High Contrast WCAG AAA Mode overrides */
+body.high-contrast,
+html[data-high-contrast="true"] body {
   --background: #000000;
   --foreground: #ffffff;
   --card: #000000;
   --card-foreground: #ffffff;
   --border: #ffffff;
+  --border-ink: #ffffff;
   --primary: #ffff00;
   --primary-foreground: #000000;
+  --muted: #e5e5e5;
   --focus-ring: #ffff00;
   background-color: #000000 !important;
+  background-image: none !important;
   color: #ffffff !important;
 }
 
-body.high-contrast * {
-  border-color: var(--border) !important;
+body.high-contrast .ledger-paper,
+html[data-high-contrast="true"] .ledger-paper {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+body.high-contrast *,
+html[data-high-contrast="true"] body * {
+  background-image: none !important;
+  box-shadow: none !important;
 }
 
 body.high-contrast div,
 body.high-contrast section,
 body.high-contrast header,
+body.high-contrast footer,
 body.high-contrast main,
 body.high-contrast nav,
+body.high-contrast article,
+body.high-contrast aside,
+body.high-contrast table,
+body.high-contrast th,
+body.high-contrast td,
 body.high-contrast p,
 body.high-contrast span,
+body.high-contrast strong,
 body.high-contrast h1,
 body.high-contrast h2,
 body.high-contrast h3,
 body.high-contrast h4,
-body.high-contrast label {
+body.high-contrast label,
+body.high-contrast dt,
+body.high-contrast dd {
   background-color: #000000 !important;
   color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+body.high-contrast svg,
+html[data-high-contrast="true"] body svg {
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+body.high-contrast input::placeholder,
+body.high-contrast textarea::placeholder,
+html[data-high-contrast="true"] body input::placeholder,
+html[data-high-contrast="true"] body textarea::placeholder {
+  color: #e5e5e5 !important;
+  opacity: 1 !important;
 }
 
 body.high-contrast button,
 body.high-contrast select,
 body.high-contrast input,
+body.high-contrast textarea,
 body.high-contrast a[href] {
   background-color: #000000 !important;
   color: #ffff00 !important;
-  border-width: 2px !important;
-  border-color: #ffffff !important;
+  border: 2px solid #ffffff !important;
 }
 
-body.high-contrast button svg,
-body.high-contrast select option {
+body.high-contrast button *,
+body.high-contrast a[href] *,
+html[data-high-contrast="true"] body button *,
+html[data-high-contrast="true"] body a[href] * {
+  background-color: transparent !important;
   color: #ffff00 !important;
-  background-color: #000000 !important;
 }
 
-/* Focus styles for keyboard accessibility */
-*:focus-visible {
-  outline: 3px solid var(--focus-ring) !important;
-  outline-offset: 3px !important;
+body.high-contrast *:focus-visible {
+  outline: 4px solid #ffff00 !important;
+  outline-offset: 2px !important;
 }
 
-/* Scoped minimum 48px touch targets for interactive controls */
+/* Scoped Senior-safe Touch Target Constraints (48px minimum on controls) */
 button,
 select,
 textarea,
@@ -102,11 +212,9 @@ nav a,
   touch-action: manipulation;
 }
 
-/* Reduced motion preference */
+/* Prefer reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -114,27 +222,21 @@ nav a,
   }
 }
 
-/* Print styles for Emergency Card */
+/* Print optimization for Emergency Card */
 @media print {
   body {
-    background-color: #ffffff !important;
+    background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
-    font-size: 14pt !important;
+    font-size: 12pt !important;
   }
-
   .no-print {
     display: none !important;
   }
-
   .print-only {
     display: block !important;
   }
-
-  .emergency-card-container {
-    border: 3px solid #000000 !important;
-    padding: 24px !important;
-    margin: 0 !important;
+  * {
     box-shadow: none !important;
-    page-break-inside: avoid;
   }
 }

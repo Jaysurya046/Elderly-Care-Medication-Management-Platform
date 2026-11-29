@@ -12,9 +12,9 @@ export function PrintButton() {
           window.print();
         }
       }}
-      className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-lg min-h-[48px] flex items-center gap-2 shadow-sm transition-colors"
+      className="px-6 py-3 rounded-[4px] bg-[#1B4332] hover:bg-[#143326] text-[#FBF8F1] border border-[#0F291E] font-semibold text-base sm:text-lg min-h-[48px] flex items-center gap-2 transition-colors"
     >
-      <Printer className="w-5 h-5" />
+      <Printer className="w-5 h-5" aria-hidden="true" />
       <span>Print Card</span>
     </button>
   );

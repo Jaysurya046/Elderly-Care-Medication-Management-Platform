@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T10:12:00Z",
+  "title": "Design System: ElderCare",
+  "extensions": {
+    "colorMeta": {
+      "forest-ink": {
+        "role": "primary",
+        "displayName": "Botanical Forest Ink",
+        "canonical": "#1B4332",
+        "tonalRamp": ["#0B1D15", "#132E22", "#1B4332", "#2B6049", "#467F65", "#6FA38B", "#A9CBB9", "#EBF3EE"]
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Deep Pine Ink",
+        "canonical": "#143326",
+        "tonalRamp": ["#081610", "#0F261C", "#143326", "#234F3C", "#3D6E58", "#65937E", "#A1C3B2", "#E8F2EC"]
+      },
+      "forest-border": {
+        "role": "primary",
+        "displayName": "Pine Border Ink",
+        "canonical": "#0F291E",
+        "tonalRamp": ["#06110C", "#0B1E16", "#0F291E", "#1D4433", "#366450", "#5F8B77", "#9DBEB0", "#E7F0EB"]
+      },
+      "forest-wash": {
+        "role": "primary",
+        "displayName": "Sage Wash",
+        "canonical": "#E7F0EA",
+        "tonalRamp": ["#112118", "#1F392A", "#325641", "#4C765D", "#6F977E", "#98BAA4", "#C3DACA", "#E7F0EA"]
+      },
+      "forest-wash-hover": {
+        "role": "primary",
+        "displayName": "Sage Wash Hover",
+        "canonical": "#DCE9DF",
+        "tonalRamp": ["#102016", "#1D3728", "#2F533E", "#487259", "#6B937A", "#93B6A0", "#BDCECB", "#DCE9DF"]
+      },
+      "forest-rule": {
+        "role": "primary",
+        "displayName": "Sage Rule",
+        "canonical": "#9BB9A7",
+        "tonalRamp": ["#122118", "#213A2B", "#355743", "#4F775F", "#729881", "#9BB9A7", "#C6DACE", "#EDF4F0"]
+      },
+      "ochre-warning": {
+        "role": "secondary",
+        "displayName": "Warm Ochre Ink",
+        "canonical": "#7D4A10",
+        "tonalRamp": ["#261605", "#432709", "#60380C", "#7D4A10", "#9E6625", "#BE8B4E", "#DBC096", "#F7EFE1"]
+      },
+      "ochre-wash": {
+        "role": "secondary",
+        "displayName": "Ochre Wash",
+        "canonical": "#FAF0DC",
+        "tonalRamp": ["#241A0B", "#3E2D14", "#5C4521", "#7D6133", "#A1824E", "#C4A773", "#E2CCA3", "#FAF0DC"]
+      },
+      "ochre-rule": {
+        "role": "secondary",
+        "displayName": "Ochre Rule",
+        "canonical": "#D8B982",
+        "tonalRamp": ["#261B0A", "#412E12", "#60451D", "#82612E", "#A68249", "#C5A36B", "#D8B982", "#F8F0E0"]
+      },
+      "terracotta-urgent": {
+        "role": "tertiary",
+        "displayName": "Terracotta Vermilion",
+        "canonical": "#A63A1E",
+        "tonalRamp": ["#290E07", "#48180C", "#6B2412", "#8E3119", "#A63A1E", "#C76348", "#DF9D8A", "#F8EBE7"]
+      },
+      "terracotta-hover": {
+        "role": "tertiary",
+        "displayName": "Terracotta Hover",
+        "canonical": "#8C2F17",
+        "tonalRamp": ["#240C05", "#40150A", "#60200F", "#8C2F17", "#A94A30", "#C57158", "#DDA594", "#F7ECE8"]
+      },
+      "terracotta-deep": {
+        "role": "tertiary",
+        "displayName": "Terracotta Deep",
+        "canonical": "#8E2D14",
+        "tonalRamp": ["#240B04", "#401408", "#611F0D", "#8E2D14", "#AC4A30", "#C8725A", "#DFA696", "#F8EDE9"]
+      },
+      "terracotta-wash": {
+        "role": "tertiary",
+        "displayName": "Terracotta Wash",
+        "canonical": "#FAF0EC",
+        "tonalRamp": ["#24140F", "#3E231B", "#5B362A", "#7C4E3F", "#9E6D5D", "#C09485", "#DFC2B8", "#FAF0EC"]
+      },
+      "terracotta-critical": {
+        "role": "tertiary",
+        "displayName": "Critical Brick",
+        "canonical": "#9E3219",
+        "tonalRamp": ["#270C06", "#46160B", "#692211", "#9E3219", "#B64D34", "#CE755E", "#E3A899", "#F9ECE8"]
+      },
+      "linseed-paper": {
+        "role": "neutral",
+        "displayName": "Linseed Paper",
+        "canonical": "#FBF8F1",
+        "tonalRamp": ["#211E17", "#383328", "#534C3E", "#726958", "#938976", "#B6AC9A", "#DAD2C3", "#FBF8F1"]
+      },
+      "folio-cream": {
+        "role": "neutral",
+        "displayName": "Folio Cream",
+        "canonical": "#FAF6EC",
+        "tonalRamp": ["#221E15", "#393326", "#544C3B", "#736954", "#948972", "#B7AC96", "#DAD2BF", "#FAF6EC"]
+      },
+      "parchment-inset": {
+        "role": "neutral",
+        "displayName": "Parchment Inset",
+        "canonical": "#F3EDE0",
+        "tonalRamp": ["#211D15", "#383225", "#524A39", "#706652", "#918670", "#B4A993", "#D6CCB9", "#F3EDE0"]
+      },
+      "parchment-muted": {
+        "role": "neutral",
+        "displayName": "Parchment Muted",
+        "canonical": "#EFE8D7",
+        "tonalRamp": ["#211C13", "#383022", "#524735", "#70634D", "#91836B", "#B3A68F", "#D5CAB6", "#EFE8D7"]
+      },
+      "parchment-hover": {
+        "role": "neutral",
+        "displayName": "Parchment Hover",
+        "canonical": "#E5DCC7",
+        "tonalRamp": ["#211C12", "#383020", "#524732", "#706249", "#908167", "#B2A48B", "#D2C6B0", "#E5DCC7"]
+      },
+      "vellum-rule": {
+        "role": "neutral",
+        "displayName": "Vellum Rule",
+        "canonical": "#D2C8B4",
+        "tonalRamp": ["#211C14", "#383124", "#524837", "#70644F", "#90836C", "#B2A58E", "#D2C8B4", "#F4F0E7"]
+      },
+      "sandstone-border": {
+        "role": "neutral",
+        "displayName": "Sandstone Border",
+        "canonical": "#C6BBA5",
+        "tonalRamp": ["#211C14", "#383022", "#524735", "#6F624D", "#8F816B", "#B0A38D", "#C6BBA5", "#F3EFE6"]
+      },
+      "umber-input": {
+        "role": "neutral",
+        "displayName": "Umber Input",
+        "canonical": "#8C806E",
+        "tonalRamp": ["#201C16", "#373026", "#50473A", "#6E6353", "#8C806E", "#AEA290", "#CFC5B6", "#F2EEE7"]
+      },
+      "seam-dashed": {
+        "role": "neutral",
+        "displayName": "Folio Spine Dashed",
+        "canonical": "#7B7062",
+        "tonalRamp": ["#1F1C17", "#363028", "#4E463C", "#6C6154", "#7B7062", "#A4998A", "#C9C0B4", "#F0ECE6"]
+      },
+      "walnut-ink": {
+        "role": "neutral",
+        "displayName": "Walnut Ink",
+        "canonical": "#1E1B18",
+        "tonalRamp": ["#141210", "#1E1B18", "#35302B", "#524B44", "#736B63", "#989087", "#C1BAB2", "#ECE9E5"]
+      },
+      "charcoal-rule": {
+        "role": "neutral",
+        "displayName": "Charcoal Rule",
+        "canonical": "#2C2621",
+        "tonalRamp": ["#161310", "#2C2621", "#443C35", "#60574E", "#80766D", "#A39990", "#C9C1B9", "#EFECE8"]
+      },
+      "espresso-body": {
+        "role": "neutral",
+        "displayName": "Espresso Body",
+        "canonical": "#3D3730",
+        "tonalRamp": ["#171512", "#292520", "#3D3730", "#595148", "#797065", "#9D9489", "#C5BEB5", "#EEEDE9"]
+      },
+      "slate-brown": {
+        "role": "neutral",
+        "displayName": "Slate Brown",
+        "canonical": "#575046",
+        "tonalRamp": ["#1A1815", "#2D2924", "#423D35", "#575046", "#787064", "#9D9589", "#C5BEB4", "#EEECE8"]
+      },
+      "hc-black": {
+        "role": "neutral",
+        "displayName": "High Contrast Black",
+        "canonical": "#000000",
+        "tonalRamp": ["#000000", "#1A1A1A", "#333333", "#4D4D4D", "#666666", "#8C8C8C", "#BFBFBF", "#F2F2F2"]
+      },
+      "hc-white": {
+        "role": "neutral",
+        "displayName": "High Contrast White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1A1A1A", "#333333", "#4D4D4D", "#666666", "#8C8C8C", "#B3B3B3", "#D9D9D9", "#FFFFFF"]
+      },
+      "hc-yellow": {
+        "role": "neutral",
+        "displayName": "High Contrast Yellow",
+        "canonical": "#FFFF00",
+        "tonalRamp": ["#242400", "#424200", "#636300", "#878700", "#ACAC00", "#D1D100", "#F0F033", "#FFFFA6"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing folio hero headline (.font-editorial, 48px desktop)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page-level editorial headers such as Today's Medicines and Sign In."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Modal dialog titles, time-block headers, and folio index subheads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dosage instructions, consent copy, and form fields scaling from 16px to 20px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabular monospace schedule times, dosages, emergency codes, and badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none-rest",
+        "value": "none",
+        "purpose": "All resting folio cards, ledgers, buttons, and inputs sit flat on linseed paper."
+      },
+      {
+        "name": "dialog-elevated",
+        "value": "0 12px 32px rgba(30, 27, 24, 0.2)",
+        "purpose": "Reserved strictly for modal DialogContent overlays above a 65% charcoal scrim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-standard",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Color and border transitions on buttons, tabs, and interactive ledger rows."
+      },
+      {
+        "name": "scroll-smooth",
+        "value": "smooth",
+        "purpose": "Base document anchor scrolling when motion is allowed."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Global animation and transition duration collapse under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary commitment action for signing in, beginning profile setup, and confirming doses.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Begin Profile Setup</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 12px 24px; border-radius: 4px; background-color: var(--primary, #1B4332); color: var(--primary-foreground, #FBF8F1); border: 1px solid #0F291E; font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); font-size: 1rem; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background-color: #143326; } .ds-btn-primary:focus-visible { outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Secondary & Outline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Calm paper-bordered action for Quick PIN sign-in, cancel buttons, and secondary workflows.",
+      "html": "<div class=\"ds-btn-row\"><button type=\"button\" class=\"ds-btn-secondary\">Cancel</button><button type=\"button\" class=\"ds-btn-outline\">Sign In with Quick PIN</button></div>",
+      "css": ".ds-btn-row { display: inline-flex; gap: 12px; flex-wrap: wrap; } .ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 48px; padding: 10px 16px; border-radius: 4px; background-color: #EFE8D7; color: var(--foreground, #1E1B18); border: 1px solid #C6BBA5; font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); font-size: 0.9375rem; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background-color: #E5DCC7; } .ds-btn-secondary:focus-visible { outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; } .ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 12px 24px; border-radius: 4px; background-color: var(--background, #FBF8F1); color: var(--foreground, #1E1B18); border: 1px solid var(--border-ink, #2C2621); font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); font-size: 1rem; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-outline:hover { background-color: #EFE8D7; } .ds-btn-outline:focus-visible { outline: 3px solid var(--border-ink, #2C2621); outline-offset: 2px; }"
+    },
+    {
+      "name": "Senior Action Button",
+      "kind": "button",
+      "refersTo": "button-senior",
+      "description": "High-visibility 60px+ elder check-in action used inside Senior Mode for one-tap dose logging.",
+      "html": "<button type=\"button\" class=\"ds-btn-senior\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\"/><path d=\"m9 11 3 3L22 4\"/></svg><span>I Took This Medicine</span></button>",
+      "css": ".ds-btn-senior { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 60px; padding: 16px 32px; border-radius: 4px; background-color: var(--primary, #1B4332); color: var(--primary-foreground, #FBF8F1); border: 2px solid #0F291E; font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); font-size: 1.25rem; font-weight: 700; cursor: pointer; touch-action: manipulation; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-senior:hover { background-color: #143326; } .ds-btn-senior:active { transform: scale(0.99); } .ds-btn-senior:focus-visible { outline: 4px solid var(--focus-ring, #1B4332); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "Crisp 3px-corner ledger stamps for active care circles, refill warnings, and critical dose alerts.",
+      "html": "<div class=\"ds-badge-group\"><span class=\"ds-badge ds-badge-default\">Role: OWNER</span><span class=\"ds-badge ds-badge-success\">Active Care Circle</span><span class=\"ds-badge ds-badge-warning\">2 Queued</span><span class=\"ds-badge ds-badge-critical\">TAKE THIS NOW</span></div>",
+      "css": ".ds-badge-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 3px; border: 1px solid transparent; font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.4; user-select: none; } .ds-badge-default { background-color: #EFE9DA; color: var(--border-ink, #2C2621); border-color: #C9BFA9; } .ds-badge-success { background-color: #E7F0EA; color: var(--primary, #1B4332); border-color: #9BB9A7; } .ds-badge-warning { background-color: #FAF0DC; color: #7D4A10; border-color: #D8B982; } .ds-badge-critical { background-color: #9E3219; color: var(--primary-foreground, #FBF8F1); border-color: #73210E; font-weight: 700; letter-spacing: 0.06em; }"
+    },
+    {
+      "name": "Text & PIN Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "48px-tall linseed paper field with umber resting border and clear slate-brown placeholder contrast.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email-sample\" class=\"ds-field-label\">Email Address</label><input id=\"ds-email-sample\" type=\"email\" class=\"ds-input\" placeholder=\"name@example.com\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-field-label { font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; color: var(--foreground, #1E1B18); } .ds-input { width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 3px; background-color: var(--background, #FBF8F1); color: var(--foreground, #1E1B18); border: 1px solid #8C806E; font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); font-size: 1rem; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-input::placeholder { color: var(--muted, #575046); opacity: 1; } .ds-input:hover { border-color: var(--border-ink, #2C2621); } .ds-input:focus-visible { border-color: var(--primary, #1B4332); outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; }"
+    },
+    {
+      "name": "Care Circle Navigation Bar",
+      "kind": "nav",
+      "refersTo": "card-ledger",
+      "description": "Top nameplate header with charcoal bottom rule and horizontal Care Circle ledger tab strip.",
+      "html": "<div class=\"ds-nav-wrap\"><header class=\"ds-topbar\"><a href=\"#\" class=\"ds-brand\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/></svg><span>ElderCare</span></a><nav aria-label=\"Primary\" class=\"ds-topbar-links\"><a href=\"#\" class=\"ds-nav-link\">Daily Medicines</a><a href=\"#\" class=\"ds-nav-link\">Care Circle</a></nav></header><div class=\"ds-tablist\" role=\"tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-tab ds-tab-active\">Adherence &amp; Overview</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">Medicines &amp; Stock</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">Care Notes</button></div></div>",
+      "css": ".ds-nav-wrap { background-color: var(--background, #FBF8F1); font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); } .ds-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--border-ink, #2C2621); } .ds-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--foreground, #1E1B18); text-decoration: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; } .ds-brand svg { color: var(--primary, #1B4332); } .ds-topbar-links { display: flex; gap: 20px; } .ds-nav-link { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 4px; color: var(--foreground, #1E1B18); text-decoration: none; font-weight: 500; } .ds-nav-link:hover { color: var(--primary, #1B4332); text-decoration: underline; text-underline-offset: 4px; } .ds-nav-link:focus-visible { outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; } .ds-tablist { display: flex; gap: 6px; padding: 12px 20px 0; border-bottom: 2px solid var(--border-ink, #2C2621); overflow-x: auto; } .ds-tab { min-height: 48px; padding: 10px 16px; border: 1px solid transparent; border-bottom: none; border-radius: 3px 3px 0 0; background: transparent; color: var(--muted, #575046); font-size: 0.9375rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-tab:hover { background-color: #EFE8D7; color: var(--foreground, #1E1B18); } .ds-tab-active { background-color: var(--primary, #1B4332); color: var(--primary-foreground, #FBF8F1); border-color: #0F291E; } .ds-tab-active:hover { background-color: #143326; color: var(--primary-foreground, #FBF8F1); } .ds-tab:focus-visible { outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ruled Medication Folio Ledger",
+      "kind": "custom",
+      "refersTo": "card-ledger",
+      "description": "Signature household ledger sheet with 76px monospace left rail, 1px vellum rules, and one-tap confirmation.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-ledger-head\"><span class=\"ds-ledger-title\">ASHOK KUMAR — MORNING &amp; EVENING LEDGER</span><span class=\"ds-ledger-sub\">Sample ledger preview</span></div><div class=\"ds-ledger-row\"><div class=\"ds-ledger-rail\">08:00</div><div class=\"ds-ledger-cell\"><strong>Amlodipine 5mg</strong> <span class=\"ds-ledger-muted\">— Taken 08:12</span></div><div class=\"ds-ledger-action\"><span class=\"ds-logged\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Logged</span></div></div><div class=\"ds-ledger-row ds-ledger-row-active\"><div class=\"ds-ledger-rail\">20:00</div><div class=\"ds-ledger-cell\"><strong>Metformin 500mg</strong> <span class=\"ds-ledger-muted\">— Due Now (with food)</span></div><div class=\"ds-ledger-action\"><button type=\"button\" class=\"ds-mark-btn\">Mark Taken</button></div></div><div class=\"ds-ledger-row ds-ledger-row-2col\"><div class=\"ds-ledger-rail ds-rail-label\">Stock</div><div class=\"ds-ledger-cell ds-stock-warn\">Stock: 4 tablets remaining — refill notice queued for Care Circle</div></div></div>",
+      "css": ".ds-ledger { border: 1px solid var(--border-ink, #2C2621); background-color: var(--card, #FAF6EC); border-radius: 3px; color: var(--foreground, #1E1B18); font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); overflow: hidden; } .ds-ledger-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background-color: #F3EDE0; border-bottom: 1px solid var(--border-ink, #2C2621); } .ds-ledger-title { font-family: var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; } .ds-ledger-sub { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; color: var(--muted, #575046); } .ds-ledger-row { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; border-bottom: 1px solid var(--border, #D2C8B4); } .ds-ledger-row:last-child { border-bottom: none; } .ds-ledger-row-active { background-color: var(--background, #FBF8F1); } .ds-ledger-row-2col { grid-template-columns: 76px 1fr; } .ds-ledger-rail { padding: 16px; border-right: 1px solid var(--border, #D2C8B4); font-family: var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 0.875rem; font-weight: 600; height: 100%; display: flex; align-items: center; } .ds-rail-label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted, #575046); font-weight: 500; } .ds-ledger-cell { padding: 16px; font-size: 0.9375rem; } .ds-ledger-muted { color: var(--muted, #575046); } .ds-ledger-action { padding: 12px 16px; display: flex; justify-content: flex-end; } .ds-logged { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; font-weight: 600; color: var(--primary, #1B4332); } .ds-mark-btn { min-height: 48px; padding: 8px 14px; border-radius: 3px; border: 1px solid #143326; background-color: var(--primary, #1B4332); color: var(--primary-foreground, #FBF8F1); font-size: 0.875rem; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-mark-btn:hover { background-color: #143326; } .ds-mark-btn:focus-visible { outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; } .ds-stock-warn { font-size: 0.875rem; font-weight: 500; color: var(--accent-urgent, #A63A1E); }"
+    },
+    {
+      "name": "Modal Confirmation Dialog",
+      "kind": "card",
+      "refersTo": "dialog-surface",
+      "description": "Elevated 2px charcoal-framed modal used for destructive or consent confirmations above a 65% scrim.",
+      "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-labelledby=\"ds-dialog-title\"><button type=\"button\" class=\"ds-dialog-close\" aria-label=\"Close\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button><h3 id=\"ds-dialog-title\" class=\"ds-dialog-title\">Revoke Care Circle Access?</h3><p class=\"ds-dialog-desc\">Access stops immediately on the next request. You can invite this caregiver again later.</p><div class=\"ds-dialog-footer\"><button type=\"button\" class=\"ds-dialog-cancel\">Cancel</button><button type=\"button\" class=\"ds-dialog-danger\">Revoke Access</button></div></div>",
+      "css": ".ds-dialog { position: relative; max-width: 480px; border-radius: 4px; background-color: var(--background, #FBF8F1); padding: 24px; border: 2px solid var(--border-ink, #2C2621); box-shadow: 0 12px 32px rgba(30, 27, 24, 0.2); color: var(--foreground, #1E1B18); font-family: var(--font-sans, 'Segoe UI', system-ui, sans-serif); } .ds-dialog-close { position: absolute; right: 12px; top: 12px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; border: none; background: transparent; color: var(--muted, #575046); cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-dialog-close:hover { background-color: #EFE8D7; color: var(--foreground, #1E1B18); } .ds-dialog-close:focus-visible { outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; } .ds-dialog-title { margin: 0 40px 0 0; font-family: var(--font-serif, Georgia, serif); font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; } .ds-dialog-desc { margin: 8px 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--muted, #575046); } .ds-dialog-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; } .ds-dialog-cancel { min-height: 48px; padding: 10px 16px; border-radius: 4px; background-color: #EFE8D7; border: 1px solid #C6BBA5; color: var(--foreground, #1E1B18); font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-dialog-cancel:hover { background-color: #E5DCC7; } .ds-dialog-cancel:focus-visible { outline: 3px solid var(--focus-ring, #1B4332); outline-offset: 2px; } .ds-dialog-danger { min-height: 48px; padding: 10px 20px; border-radius: 4px; background-color: var(--accent-urgent, #A63A1E); border: 1px solid #7A2712; color: var(--primary-foreground, #FBF8F1); font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-dialog-danger:hover { background-color: #8C2F17; } .ds-dialog-danger:focus-visible { outline: 3px solid var(--accent-urgent, #A63A1E); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Apothecary Ledger & Linseed Folio",
+    "overview": "ElderCare treats daily medication management and household care coordination like an heirloom household prescription book rather than clinical hospital software. Surfaces sit on warm linseed-cream paper ruled with horizontal 40px ledger lines, bounded by crisp charcoal ink seams and vellum hairlines. Every screen prioritizes legible hierarchy, generous breathing room, and dignified calm so older adults can confirm doses independently while family caregivers track adherence and refills at a glance.\n\nThe system deliberately rejects sterile white-and-blue SaaS card grids, pill-shaped telehealth status badges, glowing gradients, decorative drop shadows, and condescending emoji iconography. Instead, tonal paper layering and crisp 1px–2px ink rules establish structure, while botanical forest green marks commitment and consent, warm ochre signals caution or offline deferral, and terracotta vermilion stays strictly reserved for overdue critical alerts and destructive actions.",
+    "keyCharacteristics": [
+      "Warm linseed paper canvas (`#FBF8F1`) layered with subtle 40px ruled lines and folio cream containers (`#FAF6EC`).",
+      "Solid charcoal (`#2C2621`) and hairline vellum (`#D2C8B4`) rules replacing blurred drop shadows on resting surfaces.",
+      "Authoritative serif headings paired with clear system humanist sans body copy and tabular monospace timestamps.",
+      "Scoped `48px × 48px` minimum touch targets across interactive controls, rising to `60px–64px` in Senior Mode check-in actions.",
+      "Built-in accessibility scaling (`16px` / `18px` / `20px` root steps) and an uncompromising WCAG AAA High Contrast black/white/yellow mode."
+    ],
+    "rules": [
+      {
+        "name": "The Consent & Urgency Rule",
+        "body": "Terracotta vermilion (`#A63A1E` / `#9E3219`) is strictly reserved for overdue critical doses, low-stock refill notices, error alerts, and destructive confirmations; routine daily actions and consent grants always use calm botanical forest ink (`#1B4332`).",
+        "section": "colors"
+      },
+      {
+        "name": "The High-Contrast Override Rule",
+        "body": "When High Contrast mode is active, every tonal paper gradient, 40px ruled background pattern, and subtle shadow is stripped immediately in favor of `#000000` surfaces, `#FFFFFF` text and `2px` borders, and `#FFFF00` interactive controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "Every clock time, medication strength, stock count, and 8-character emergency code must render in `.font-ledger-mono` with `tabular-nums` so numbers align vertically across ledger rows without jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Self-Hosted Type Rule",
+        "body": "Typography relies strictly on local system and self-hosted stacks (`--font-serif`, `--font-sans`, `--font-mono`); never inject third-party font `<link>` requests that violate `font-src 'self'` CSP policy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards, ledger rows, and navigation bars carry zero drop shadows at rest; elevation is reserved exclusively for modal dialogs (`0 12px 32px rgba(30, 27, 24, 0.2)`) that require immediate focus isolation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do anchor every page on warm linseed paper (`#FBF8F1`) and folio cream (`#FAF6EC`) containers separated by crisp `1px–2px` charcoal (`#2C2621`) and vellum (`#D2C8B4`) rules.",
+      "Do maintain at least `48px × 48px` hit targets on all interactive buttons, links, selects, and text inputs (`60px–64px` for Senior Mode primary dose buttons).",
+      "Do format every schedule time, dosage strength, stock count, and emergency code with `.font-ledger-mono` and `tabular-nums`.",
+      "Do ensure WCAG 2.2 AA contrast (`>= 4.5:1` body text, `>= 3:1` large text) at all three text-size steps (`16px`, `18px`, `20px`) and preserve full `.high-contrast` (`#000000` / `#FFFFFF` / `#FFFF00`) overrides.",
+      "Do keep `3px` (`#1B4332`) focus-visible outlines intact and respect `prefers-reduced-motion: reduce` by collapsing animation/transition durations to `0.01ms`."
+    ],
+    "donts": [
+      "Don't introduce sterile blue telehealth accents, pill-shaped (`9999px`) badges or buttons, glowing gradients, or ambient drop shadows on resting cards.",
+      "Don't use emojis as UI status indicators or medication badges; use crisp Lucide stroke icons paired with plain-language labels.",
+      "Don't use terracotta vermilion (`#A63A1E` / `#9E3219`) for routine navigation or primary consent actions—reserve it strictly for urgent missed doses, stock warnings, errors, and destructive confirmations.",
+      "Don't load external font stylesheets (such as Google Fonts) or inline-style overrides that bypass `data-text-size` scaling or strict CSP (`font-src 'self'`).",
+      "Don't omit visible `48px`-minimum touch bounds or readable `opacity: 1` `#575046` placeholders on form inputs."
+    ]
+  }
+}

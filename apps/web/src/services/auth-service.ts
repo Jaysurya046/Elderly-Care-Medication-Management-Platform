@@ -298,6 +298,15 @@ export async function verifyMemberPasscode(
   };
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function hashToken(raw: string): string {
   return createHash('sha256').update(raw).digest('hex');
 }
@@ -351,10 +360,16 @@ export async function requestPasswordReset(email: string): Promise<{ success: bo
 
   const appBaseUrl = process.env.APP_BASE_URL || 'http://localhost:3000';
   const resetUrl = `${appBaseUrl}/password-reset?token=${rawToken}`;
+  const safeName = user.name
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
   await sendEmail({
     to: normalizedEmail,
     subject: 'Password Reset Request',
-    html: `<p>Hello ${user.name},</p><p>You requested a password reset. Please use the following link to reset your password (valid for 1 hour):</p><p><a href="${resetUrl}">${resetUrl}</a></p>`,
+    html: `<p>Hello ${safeName},</p><p>You requested a password reset. Please use the following link to reset your password (valid for 1 hour):</p><p><a href="${resetUrl}">${resetUrl}</a></p>`,
   });
 
   return {
@@ -468,9 +483,34 @@ export async function verifyAndEnableTotp(
 }
 
 /**
- * Disables TOTP two-factor authentication for a user.
+ * Disables TOTP two-factor authentication for a user after verifying current password or TOTP code.
  */
-export async function disableTotp(userId: string): Promise<{ success: boolean }> {
+export async function disableTotp(
+  userId: string,
+  credentials?: { password?: string; code?: string }
+): Promise<{ success: boolean }> {
+  if (!credentials?.password && !credentials?.code) {
+    throw new ValidationError('Current password or two-factor authentication code is required to disable 2FA.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+  if (!user) throw new UnauthorizedError();
+
+  let verified = false;
+  if (credentials.password) {
+    verified = await verifySecret(user.passwordHash, credentials.password);
+  }
+  if (!verified && credentials.code && user.totpSecret) {
+    const decryptedSecret = decryptString(user.totpSecret);
+    verified = verifyTotpCode(decryptedSecret, credentials.code);
+  }
+
+  if (!verified) {
+    throw new AuthError('Invalid password or two-factor authentication code.');
+  }
+
   await prisma.user.update({
     where: { id: userId },
     data: { totpSecret: null },

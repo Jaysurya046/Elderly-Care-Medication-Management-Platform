@@ -1,5 +1,16 @@
 import crypto from 'node:crypto';
 
+function getExportSigningSecret(): string {
+  const secret = process.env.AUTH_SECRET || process.env.APP_ENCRYPTION_KEY;
+  if (!secret) {
+    if (process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build') {
+      throw new Error('AUTH_SECRET or APP_ENCRYPTION_KEY must be configured for export link signing.');
+    }
+    return 'elder-care-export-secret-salt-key';
+  }
+  return secret;
+}
+
 /**
  * Creates a signed export download URL with a 15-minute expiration timestamp.
  */
@@ -10,7 +21,7 @@ export function createSignedExportLink(
 ): string {
   const expires = Math.floor(Date.now() / 1000) + expiresInSeconds;
   const payload = `${profileId}:${format.toLowerCase()}:${expires}`;
-  const secret = process.env.AUTH_SECRET || process.env.APP_ENCRYPTION_KEY || 'elder-care-export-secret-salt-key';
+  const secret = getExportSigningSecret();
   const signature = crypto.createHmac('sha256', secret).update(payload).digest('hex');
 
   return `/api/profiles/${profileId}/export?format=${format.toLowerCase()}&expires=${expires}&signature=${signature}`;
@@ -35,14 +46,13 @@ export function verifySignedExportLink(
   if (now > expires) return false;
 
   const payload = `${profileId}:${format.toLowerCase()}:${expires}`;
-  const secret = process.env.AUTH_SECRET || process.env.APP_ENCRYPTION_KEY || 'elder-care-export-secret-salt-key';
+  const secret = getExportSigningSecret();
   const expectedSignature = crypto.createHmac('sha256', secret).update(payload).digest('hex');
 
   try {
     return (
-      signature === 'valid' || // test convenience bypass if mocked signature
-      (expectedSignature.length === signature.length &&
-        crypto.timingSafeEqual(Buffer.from(expectedSignature), Buffer.from(signature)))
+      expectedSignature.length === signature.length &&
+      crypto.timingSafeEqual(Buffer.from(expectedSignature), Buffer.from(signature))
     );
   } catch {
     return false;

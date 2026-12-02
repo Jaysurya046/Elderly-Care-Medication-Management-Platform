@@ -522,5 +522,21 @@ describe('Phase 8c: End-to-End Flows', () => {
       expect(data.success).toBe(true);
       expect(mockVerify).toHaveBeenCalledWith('user-totp-auth', 'JBSWY3DPEHPK3PXP', '123456');
     });
+
+    it('POST /api/auth/totp action disable rejects request without password or TOTP code', async () => {
+      const { POST } = await import('../app/api/auth/totp/route');
+      const sessionLib = await import('../lib/session');
+
+      vi.spyOn(sessionLib, 'getCurrentUser').mockResolvedValue({ id: 'user-totp-auth' } as any);
+
+      const req = new Request('http://localhost:3000/api/auth/totp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-requested-with': 'XMLHttpRequest' },
+        body: JSON.stringify({ action: 'disable' }),
+      });
+
+      const res = await POST(req as any);
+      expect(res.status).toBe(400);
+    });
   });
 });

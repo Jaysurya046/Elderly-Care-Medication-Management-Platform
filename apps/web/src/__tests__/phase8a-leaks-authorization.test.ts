@@ -170,8 +170,10 @@ describe('Phase 8a: Leaks and Authorization', () => {
       vi.mocked(prisma.careNote.findMany).mockResolvedValue([]);
       vi.mocked(prisma.membership.findMany).mockResolvedValue([]);
 
-      // Provide valid mock signed link parameters
-      const req = new NextRequest('http://localhost:3000/api/profiles/profile-1/export?format=csv&signature=valid&expires=9999999999');
+      // Provide valid signed link parameters
+      const { createSignedExportLink } = await import('@/lib/export-signed-link');
+      const signedUrl = createSignedExportLink('profile-1', 'csv');
+      const req = new NextRequest(`http://localhost:3000${signedUrl}`);
       const res = await exportRoute(req, { params: Promise.resolve({ id: 'profile-1' }) });
       const csvText = await res.text();
 
@@ -179,6 +181,12 @@ describe('Phase 8a: Leaks and Authorization', () => {
       // Formula characters must be sanitized with leading single quote or safe prefix
       expect(csvText).not.toContain('"=cmd|');
       expect(csvText).toContain("'=cmd|");
+    });
+
+    it('rejects hardcoded signature=valid bypass on export endpoint', async () => {
+      const req = new NextRequest('http://localhost:3000/api/profiles/profile-1/export?format=csv&signature=valid&expires=9999999999');
+      const res = await exportRoute(req, { params: Promise.resolve({ id: 'profile-1' }) });
+      expect(res.status).toBe(403);
     });
   });
 

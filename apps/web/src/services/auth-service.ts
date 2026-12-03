@@ -360,7 +360,7 @@ export async function requestPasswordReset(email: string): Promise<{ success: bo
 
   const appBaseUrl = process.env.APP_BASE_URL || 'http://localhost:3000';
   const resetUrl = `${appBaseUrl}/password-reset?token=${rawToken}`;
-  const safeName = user.name
+  const safeName = (user.name || 'User')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
